@@ -3,7 +3,7 @@
 <package format="3">
   <name>rebotarm_hardware</name>
   <version>0.3.0</version>
-  <description>ros2_control hardware interface for the reBot Arm B601-DM (Damiao motors via motorbridge).</description>
+  <description>ros2_control hardware interfaces for the reBot Arm B601-DM (Damiao motors via motorbridge) and B601-RS (RobStride motors).</description>
   <maintainer email="support@example.com">reBotArm Maintainers</maintainer>
   <license>Apache-2.0</license>
 

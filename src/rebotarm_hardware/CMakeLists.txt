@@ -20,6 +20,9 @@ endforeach()
 
 add_library(${PROJECT_NAME} SHARED
   src/rebotarm_dm_hardware.cpp
+  src/rebotarm_rs_hardware.cpp
+  src/robstride_protocol.cpp
+  src/usb2can_serial.cpp
 )
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -44,6 +47,13 @@ if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   ament_add_gtest(test_rebotarm_dm_hardware test/test_rebotarm_dm_hardware.cpp)
   ament_target_dependencies(test_rebotarm_dm_hardware hardware_interface pluginlib rclcpp)
+  ament_add_gtest(test_rebotarm_rs_hardware test/test_rebotarm_rs_hardware.cpp)
+  ament_target_dependencies(test_rebotarm_rs_hardware hardware_interface pluginlib rclcpp)
+  ament_add_gtest(test_rebotarm_rs_lifecycle test/test_rebotarm_rs_lifecycle.cpp)
+  ament_target_dependencies(
+    test_rebotarm_rs_lifecycle hardware_interface pluginlib rclcpp rclcpp_lifecycle)
+  ament_add_gtest(test_robstride_protocol test/test_robstride_protocol.cpp)
+  target_link_libraries(test_robstride_protocol ${PROJECT_NAME})
 endif()
 
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})

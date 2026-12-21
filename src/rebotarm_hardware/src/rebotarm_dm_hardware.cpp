@@ -22,12 +22,15 @@
 #include <unordered_map>
 
 #include "hardware_interface/types/hardware_interface_type_values.hpp"
+#include "hardware_params.hpp"
 #include "motor_abi.h"
 #include "pluginlib/class_list_macros.hpp"
 #include "rclcpp/rclcpp.hpp"
 
 namespace rebotarm_hardware
 {
+
+using detail::Params;
 
 namespace
 {
@@ -71,73 +74,6 @@ const char * status_name(uint8_t status)
     default: return "UNKNOWN";
   }
 }
-
-std::vector<std::string> split(const std::string & text)
-{
-  std::string normalized = text;
-  std::replace(normalized.begin(), normalized.end(), ',', ' ');
-  std::istringstream stream(normalized);
-  std::vector<std::string> items;
-  for (std::string item; stream >> item; ) {
-    items.push_back(item);
-  }
-  return items;
-}
-
-class Params
-{
-public:
-  explicit Params(const std::unordered_map<std::string, std::string> & params)
-  : params_(params) {}
-
-  std::string string(const std::string & key, const std::string & fallback) const
-  {
-    const auto it = params_.find(key);
-    return it == params_.end() ? fallback : it->second;
-  }
-
-  std::vector<std::string> list(const std::string & key, const std::vector<std::string> & fallback)
-  const
-  {
-    const auto it = params_.find(key);
-    return it == params_.end() ? fallback : split(it->second);
-  }
-
-  double number(const std::string & key, double fallback) const
-  {
-    const auto it = params_.find(key);
-    if (it == params_.end()) {
-      return fallback;
-    }
-    try {
-      size_t used = 0;
-      const double value = std::stod(it->second, &used);
-      if (used != it->second.size() || !std::isfinite(value)) {
-        throw std::invalid_argument(it->second);
-      }
-      return value;
-    } catch (const std::exception &) {
-      throw std::invalid_argument("parameter '" + key + "' is not a number: '" + it->second + "'");
-    }
-  }
-
-  static unsigned long integer(const std::string & key, const std::string & text)
-  {
-    try {
-      size_t used = 0;
-      const unsigned long value = std::stoul(text, &used, 0);  // accepts 0x11 and 17
-      if (used != text.size()) {
-        throw std::invalid_argument(text);
-      }
-      return value;
-    } catch (const std::exception &) {
-      throw std::invalid_argument("parameter '" + key + "' is not an integer: '" + text + "'");
-    }
-  }
-
-private:
-  const std::unordered_map<std::string, std::string> & params_;
-};
 
 }  // namespace
 
