@@ -37,7 +37,7 @@ RViz visualization, gravity compensation and per-motor debugging.
 
 The current RS URDF uses measured masses and centers of mass. The model totals 6.5503 kg. Each gripper finger weighs 55.9 g and has 0–50 mm of travel. [URDF source](src/rebotarm_bringup/description/RS/urdf/ReBot_Arm_RS.urdf)
 
-The workspace contains five ROS2 packages:
+The workspace contains the following ROS2 packages:
 
 | Package | Purpose |
 |---|---|
@@ -46,6 +46,9 @@ The workspace contains five ROS2 packages:
 | `rebotarm_bringup` | Launch files, configs, URDF and RViz resources |
 | `rebotarm_moveit_config` | MoveIt 2 config, SRDF, ros2_control and RViz config |
 | `rebotarm_moveit_demos` | MoveIt 2 demos, including pick-place and rectangle drawing |
+| `rebotarm_description` | DM meshes, prefixed xacro macro (`rebotarm_dm_macro.xacro`) and ros2_control block (`rebotarm_dm.ros2_control.xacro`) |
+| `rebotarm_hardware` | ros2_control hardware interface `rebotarm_hardware/RebotArmDMHardware` for the DM arm (MIT mode over the USB2CAN serial bridge) |
+| `motorbridge_vendor` | Downloads the pinned prebuilt motorbridge C ABI (`libmotor_abi`) used by `rebotarm_hardware` |
 
 ---
 

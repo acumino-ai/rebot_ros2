@@ -1,0 +1,9 @@
+<library path="rebotarm_hardware">
+  <class name="rebotarm_hardware/RebotArmDMHardware"
+         type="rebotarm_hardware::RebotArmDMHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      reBot Arm B601-DM: Damiao motors on the USB2CAN serial bridge, MIT mode via motorbridge.
+    </description>
+  </class>
+</library>
