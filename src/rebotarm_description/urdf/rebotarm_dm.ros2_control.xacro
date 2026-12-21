@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control block for the reBot Arm B601-DM.
+
+  Real hardware: rebotarm_hardware/RebotArmDMHardware (Damiao motors on the USB2CAN
+  serial bridge, MIT mode). Fake hardware: mock_components/GenericSystem.
+
+  Joint order matters: joint1..joint6 map to motors 0x01..0x06, finger_left to the
+  gripper motor 0x07.
+
+  kp / kd: MIT gains for joint1..joint6 as a space-separated string
+  ("120 120 120 18 18 18"); omitted -> the vendor defaults below.
+  kp_hand / kd_hand: MIT gains of the gripper motor.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="rebotarm_dm_ros2_control_arm_joint" params="joint">
+    <joint name="${joint}">
+      <command_interface name="position"/>
+      <command_interface name="velocity"/>
+      <command_interface name="effort"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="rebotarm_dm_ros2_control"
+    params="name prefix serial_port:=/dev/ttyACM0 baud:=921600 use_fake_hardware:=false hand:=true kp:=${None} kd:=${None} kp_hand:=8.0 kd_hand:=1.0">
+
+    <xacro:property name="_kp" value="${[120.0, 120.0, 120.0, 18.0, 18.0, 18.0] if kp is None else [float(v) for v in str(kp).split()]}"/>
+    <xacro:property name="_kd" value="${[8.0, 8.0, 8.0, 2.0, 2.0, 2.0] if kd is None else [float(v) for v in str(kd).split()]}"/>
+    <xacro:if value="${len(_kp) != 6 or len(_kd) != 6}">
+      ${xacro.fatal('rebotarm_dm_ros2_control: kp and kd need 6 values each')}
+    </xacro:if>
+
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <xacro:if value="${use_fake_hardware}">
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${use_fake_hardware}">
+          <plugin>rebotarm_hardware/RebotArmDMHardware</plugin>
+          <param name="serial_port">${serial_port}</param>
+          <param name="baud">${baud}</param>
+          <param name="kp1">${_kp[0]}</param>
+          <param name="kp2">${_kp[1]}</param>
+          <param name="kp3">${_kp[2]}</param>
+          <param name="kp4">${_kp[3]}</param>
+          <param name="kp5">${_kp[4]}</param>
+          <param name="kp6">${_kp[5]}</param>
+          <param name="kd1">${_kd[0]}</param>
+          <param name="kd2">${_kd[1]}</param>
+          <param name="kd3">${_kd[2]}</param>
+          <param name="kd4">${_kd[3]}</param>
+          <param name="kd5">${_kd[4]}</param>
+          <param name="kd6">${_kd[5]}</param>
+          <param name="kp_hand">${kp_hand}</param>
+          <param name="kd_hand">${kd_hand}</param>
+        </xacro:unless>
+      </hardware>
+
+      <xacro:rebotarm_dm_ros2_control_arm_joint joint="${prefix}joint1"/>
+      <xacro:rebotarm_dm_ros2_control_arm_joint joint="${prefix}joint2"/>
+      <xacro:rebotarm_dm_ros2_control_arm_joint joint="${prefix}joint3"/>
+      <xacro:rebotarm_dm_ros2_control_arm_joint joint="${prefix}joint4"/>
+      <xacro:rebotarm_dm_ros2_control_arm_joint joint="${prefix}joint5"/>
+      <xacro:rebotarm_dm_ros2_control_arm_joint joint="${prefix}joint6"/>
+
+      <xacro:if value="${hand}">
+        <joint name="${prefix}finger_left">
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity"/>
+          <state_interface name="effort"/>
+        </joint>
+      </xacro:if>
+    </ros2_control>
+
+  </xacro:macro>
+
+</robot>
