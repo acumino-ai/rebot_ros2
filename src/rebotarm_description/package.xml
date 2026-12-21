@@ -3,7 +3,7 @@
 <package format="3">
   <name>rebotarm_description</name>
   <version>0.3.0</version>
-  <description>Meshes, prefixed xacro macro and ros2_control block for the reBot Arm B601-DM.</description>
+  <description>Meshes, prefixed xacro macros and ros2_control blocks for the reBot Arm B601-DM and B601-RS.</description>
   <maintainer email="support@example.com">reBotArm Maintainers</maintainer>
   <license>Apache-2.0</license>
 
