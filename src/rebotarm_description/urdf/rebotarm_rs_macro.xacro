@@ -1,0 +1,409 @@
+<?xml version="1.0"?>
+<!--
+  reBot Arm B601-RS as a xacro macro, generated from rebotarm_bringup's
+  description/RS/urdf/ReBot_Arm_RS.urdf; keep the two in sync.
+
+  Names are prefixed, and the gripper takes the DM macro's: end_link, finger_left_link,
+  finger_right_link, finger_left, finger_right (mimics finger_left). tool0 is the flange.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rebotarm_rs">
+  <xacro:macro name="rebotarm_rs" params="prefix parent *origin">
+    <material name="${prefix}rs_base_black">
+      <color rgba="0.055 0.065 0.060 1" />
+    </material>
+    <material name="${prefix}rs_motor_black">
+      <color rgba="0.045 0.052 0.049 1" />
+    </material>
+    <material name="${prefix}rs_pla_black">
+      <color rgba="0.090 0.106 0.102 1" />
+    </material>
+    <material name="${prefix}rs_wordmark_black">
+      <color rgba="0.010 0.012 0.011 1" />
+    </material>
+    <material name="${prefix}rs_anodized_silver">
+      <color rgba="0.720 0.760 0.730 1" />
+    </material>
+    <material name="${prefix}rs_seeed_green">
+      <color rgba="0.725 0.835 0.118 1" />
+    </material>
+    <joint name="${prefix}base_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}" />
+      <child link="${prefix}base_link" />
+    </joint>
+    <link name="${prefix}base_link">
+      <inertial>
+        <origin xyz="2.87641888266442E-06 -0.000122302488725115 0.0243376121934547" rpy="0 0 0" />
+        <mass value="1.2013" />
+        <inertia ixx="0.00133040" ixy="0.00000001" ixz="0.00000000" iyy="0.00213119" iyz="0.00000000" izz="0.00275877" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/base_link.STL" />
+        </geometry>
+        <material name="${prefix}rs_base_black" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/base_link.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${prefix}link1">
+      <inertial>
+        <origin xyz="0.00817652280320541 0.00122584211922395 0.0331419658967293" rpy="0 0 0" />
+        <mass value="0.4658" />
+        <inertia ixx="0.00025207" ixy="0.00000000" ixz="-0.00002832" iyy="0.00015464" iyz="0.00000000" izz="0.00023416" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link1.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link1.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}joint1" type="revolute">
+      <origin xyz="-0.00034283 -0.00098683 0.075" rpy="0 0 0" />
+      <parent link="${prefix}base_link" />
+      <child link="${prefix}link1" />
+      <axis xyz="0 0 -1" />
+      <limit lower="-2.8" upper="2.8" effort="36" velocity="50" />
+    </joint>
+    <link name="${prefix}link2">
+      <inertial>
+        <origin xyz="-0.0646343092625248 0.0202916447981769 -0.0271551938501484" rpy="0 0 0" />
+        <mass value="1.9641" />
+        <inertia ixx="0.00073374" ixy="-0.00000043" ixz="0.00000851" iyy="0.01255987" iyz="0.00000128" izz="0.01281387" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/motor_2_3.STL" />
+        </geometry>
+        <material name="${prefix}rs_motor_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc2.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla2_black.STL" />
+        </geometry>
+        <material name="${prefix}rs_pla_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla2_green.STL" />
+        </geometry>
+        <material name="${prefix}rs_seeed_green" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link2.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}joint2" type="revolute">
+      <origin xyz="0.020343 0.027237 0.07" rpy="-1.5708 0 0" />
+      <parent link="${prefix}link1" />
+      <child link="${prefix}link2" />
+      <axis xyz="0 0 1" />
+      <limit lower="0" upper="3.14" effort="36" velocity="50" />
+    </joint>
+    <link name="${prefix}link3">
+      <inertial>
+        <origin xyz="0.0865212554477486 -0.0398286864925187 -0.0271068687716704" rpy="0 0 0" />
+        <mass value="1.0273" />
+        <inertia ixx="0.00046807" ixy="-0.00003456" ixz="-0.00004260" iyy="0.00632695" iyz="0.00000006" izz="0.00648221" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc3.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/motor_4.STL" />
+        </geometry>
+        <material name="${prefix}rs_motor_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla3_black_without_seeed_badge.STL" />
+        </geometry>
+        <material name="${prefix}rs_pla_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla3_seeed_badge_with_counters.STL" />
+        </geometry>
+        <material name="${prefix}rs_seeed_green" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla3_seeed_wordmark_backing.STL" />
+        </geometry>
+        <material name="${prefix}rs_wordmark_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla3_green.STL" />
+        </geometry>
+        <material name="${prefix}rs_seeed_green" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link3.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}joint3" type="revolute">
+      <origin xyz="-0.236 0 0" rpy="0 0 0" />
+      <parent link="${prefix}link2" />
+      <child link="${prefix}link3" />
+      <axis xyz="0 0 -1" />
+      <limit lower="0" upper="3.14" effort="36" velocity="50" />
+    </joint>
+    <link name="${prefix}link4">
+      <inertial>
+        <origin xyz="0.0379557618417933 -0.031245154939458 -0.0314111924918381" rpy="0 0 0" />
+        <mass value="0.6781" />
+        <inertia ixx="0.00045986" ixy="0.00024219" ixz="-0.0" iyy="0.00075258" iyz="-0.0" izz="0.00066742" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/motor_5.STL" />
+        </geometry>
+        <material name="${prefix}rs_motor_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc4.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link4.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}joint4" type="revolute">
+      <origin xyz="0.228 -0.072746 0.0045" rpy="0 0 0" />
+      <parent link="${prefix}link3" />
+      <child link="${prefix}link4" />
+      <axis xyz="0 0 -1" />
+      <limit lower="-1.57" upper="1.57" effort="14" velocity="40" />
+    </joint>
+    <link name="${prefix}link5">
+      <inertial>
+        <origin xyz="-0.00618756488694402 -0.0116402460850124 0.0380487481818926" rpy="0 0 0" />
+        <mass value="0.5341" />
+        <inertia ixx="7.34238025911107E-05" ixy="1.35700947009798E-08" ixz="-8.58146433770359E-07" iyy="5.5153884237714E-05" iyz="-1.32742144977931E-08" izz="5.29920095811017E-05" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/motor_6.STL" />
+        </geometry>
+        <material name="${prefix}rs_motor_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc5.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla5_green.STL" />
+        </geometry>
+        <material name="${prefix}rs_seeed_green" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link5.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}joint5" type="revolute">
+      <origin xyz="0.087 -0.048 -0.03075" rpy="-1.5708 0 0" />
+      <parent link="${prefix}link4" />
+      <child link="${prefix}link5" />
+      <axis xyz="0 0 -1" />
+      <limit lower="-1.57" upper="1.57" effort="14" velocity="40" />
+    </joint>
+    <link name="${prefix}link6">
+      <inertial>
+        <origin xyz="1.80196022567525E-05 2.48334592051007E-08 0.00434805764057547" rpy="0 0 0" />
+        <mass value="0.1" />
+        <inertia ixx="4.42273835852359E-06" ixy="3.16758463739482E-12" ixz="1.51852818442002E-10" iyy="4.37185522080034E-06" iyz="-2.21864017603015E-12" izz="8.54299378942051E-06" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link6.STL" />
+        </geometry>
+        <material name="${prefix}rs_motor_black" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/link6.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}joint6" type="revolute">
+      <origin xyz="0.0365 0 0.048" rpy="0 1.5708 0" />
+      <parent link="${prefix}link5" />
+      <child link="${prefix}link6" />
+      <axis xyz="0 0 -1" />
+      <limit lower="-3.14" upper="3.14" effort="14" velocity="40" />
+    </joint>
+    <link name="${prefix}end_link">
+      <inertial>
+        <origin xyz="-0.107557036628663 0.00548442992350182 0.00734754100475039" rpy="0 0 0" />
+        <mass value="0.4678" />
+        <inertia ixx="0.00037354" ixy="-0.00000011" ixz="0.00000050" iyy="0.00015830" iyz="0.00000348" izz="0.00045353" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla7_green.STL" />
+        </geometry>
+        <material name="${prefix}rs_seeed_green" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc7.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/motor_7.STL" />
+        </geometry>
+        <material name="${prefix}rs_motor_black" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/gripper_end.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}end_joint" type="fixed">
+      <origin xyz="0 0 0.16621" rpy="3.1416 -1.5708 0" />
+      <parent link="${prefix}link6" />
+      <child link="${prefix}end_link" />
+      <axis xyz="0 0 0" />
+    </joint>
+    <link name="${prefix}finger_left_link">
+      <inertial>
+        <origin xyz="-0.004352194953 0.02887219666 0.007481036235" rpy="0 0 0" />
+        <mass value="0.0559" />
+        <inertia ixx="3.625113031e-05" ixy="3.480513097e-06" ixz="-4.464819266e-06" iyy="3.151591629e-05" iyz="4.986072156e-06" izz="2.038162557e-05" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla_left.STL" />
+        </geometry>
+        <material name="${prefix}rs_pla_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc_left.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/gripper_left.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}finger_left" type="prismatic">
+      <origin xyz="-0.041939 -7.3385E-05 0" rpy="1.5708 -1.5708 0" />
+      <parent link="${prefix}end_link" />
+      <child link="${prefix}finger_left_link" />
+      <axis xyz="0 0 1" />
+      <limit lower="0" upper="0.05" effort="500" velocity="10" />
+    </joint>
+    <link name="${prefix}finger_right_link">
+      <inertial>
+        <origin xyz="0.004352194953 -0.02887219666 0.007481036235" rpy="0 0 0" />
+        <mass value="0.0559" />
+        <inertia ixx="3.625113031e-05" ixy="3.480513097e-06" ixz="4.464819266e-06" iyy="3.151591629e-05" iyz="-4.986072156e-06" izz="2.038162557e-05" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/pla_right.STL" />
+        </geometry>
+        <material name="${prefix}rs_pla_black" />
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/visual/cnc_right.STL" />
+        </geometry>
+        <material name="${prefix}rs_anodized_silver" />
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://rebotarm_description/meshes/RS/shared/gripper_right.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}finger_right" type="prismatic">
+      <origin xyz="-0.041939 7.3385E-05 0" rpy="-1.5708 -1.5708 0" />
+      <parent link="${prefix}end_link" />
+      <child link="${prefix}finger_right_link" />
+      <axis xyz="0 0 1" />
+      <limit lower="0" upper="0.05" effort="500" velocity="10" />
+      <mimic joint="${prefix}finger_left" multiplier="1" offset="0" />
+    </joint>
+    <link name="${prefix}tool0" />
+    <joint name="${prefix}tool0_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <parent link="${prefix}link6" />
+      <child link="${prefix}tool0" />
+    </joint>
+  </xacro:macro>
+</robot>

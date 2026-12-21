@@ -40,15 +40,15 @@ def find_default_model() -> Path:
 
 def load_model(path: Path) -> mujoco.MjModel:
     # The bundled scene and arm XML live in rebotarm_mujoco_rs. The meshes
-    # already installed by rebotarm_bringup are shared with its RS URDF.
+    # installed by rebotarm_description are shared with the RS URDF.
     path = path.resolve()
     if path.name != _GRASP_SCENE_NAME or path not in (
         _SOURCE_SCENE.resolve(), find_default_model().resolve()
     ):
         return mujoco.MjModel.from_xml_path(str(path))
-    mesh_dir = path.parents[2] / "rebotarm_bringup" / "description" / "RS" / "meshes"
+    mesh_dir = path.parents[2] / "rebotarm_description" / "meshes" / "RS"
     if not mesh_dir.is_dir():
-        mesh_dir = Path(get_package_share_directory("rebotarm_bringup")) / "description" / "RS" / "meshes"
+        mesh_dir = Path(get_package_share_directory("rebotarm_description")) / "meshes" / "RS"
     arm = ET.parse(path.with_name("rs_arm.xml"))
     files = {mesh.attrib["file"] for mesh in arm.findall("./asset/mesh")}
     assets = {f"meshes/{name}": (mesh_dir / name).read_bytes() for name in files}

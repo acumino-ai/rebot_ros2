@@ -1,0 +1,17 @@
+<library path="rebotarm_hardware">
+  <class name="rebotarm_hardware/RebotArmDMHardware"
+         type="rebotarm_hardware::RebotArmDMHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      reBot Arm B601-DM: Damiao motors on the USB2CAN serial bridge, MIT mode via motorbridge.
+    </description>
+  </class>
+  <class name="rebotarm_hardware/RebotArmRSHardware"
+         type="rebotarm_hardware::RebotArmRSHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      reBot Arm B601-RS: RobStride motors on the USB2CAN serial board, MIT (operation control)
+      mode over the RobStride private protocol.
+    </description>
+  </class>
+</library>

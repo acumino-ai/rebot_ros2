@@ -46,7 +46,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/base_link.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/base_link.STL" />
       </geometry>
       <material name="rs_base_black" />
     </visual>
@@ -56,7 +56,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/base_link.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/base_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -82,7 +82,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link1.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link1.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -92,7 +92,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link1.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link1.STL" />
       </geometry>
     </collision>
   </link>
@@ -136,7 +136,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link2.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link2.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual> -->
@@ -146,7 +146,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/motor_2_3.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/motor_2_3.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual>
@@ -156,7 +156,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc2.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc2.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -166,7 +166,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla2_black.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla2_black.STL" />
       </geometry>
       <material name="rs_pla_black" />
     </visual>
@@ -176,7 +176,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla2_green.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla2_green.STL" />
       </geometry>
       <material name="rs_seeed_green" />
     </visual>
@@ -186,7 +186,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link2.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link2.STL" />
       </geometry>
     </collision>
   </link>
@@ -230,7 +230,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link3.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link3.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual> -->
@@ -240,7 +240,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc3.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc3.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -250,7 +250,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/motor_4.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/motor_4.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual>
@@ -260,7 +260,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla3_black_without_seeed_badge.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla3_black_without_seeed_badge.STL" />
       </geometry>
       <material name="rs_pla_black" />
     </visual>
@@ -270,7 +270,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla3_seeed_badge_with_counters.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla3_seeed_badge_with_counters.STL" />
       </geometry>
       <material name="rs_seeed_green" />
     </visual>
@@ -280,7 +280,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla3_seeed_wordmark_backing.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla3_seeed_wordmark_backing.STL" />
       </geometry>
       <material name="rs_wordmark_black" />
     </visual>
@@ -290,7 +290,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla3_green.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla3_green.STL" />
       </geometry>
       <material name="rs_seeed_green" />
     </visual>
@@ -300,7 +300,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link3.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link3.STL" />
       </geometry>
     </collision>
   </link>
@@ -344,7 +344,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link4.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link4.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual> -->
@@ -354,7 +354,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/motor_5.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/motor_5.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual>
@@ -364,7 +364,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc4.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc4.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -374,7 +374,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link4.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link4.STL" />
       </geometry>
     </collision>
   </link>
@@ -418,7 +418,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link5.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link5.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual> -->
@@ -428,7 +428,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/motor_6.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/motor_6.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual>
@@ -438,7 +438,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc5.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc5.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -448,7 +448,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla5_green.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla5_green.STL" />
       </geometry>
       <material name="rs_seeed_green" />
     </visual>
@@ -458,7 +458,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link5.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link5.STL" />
       </geometry>
     </collision>
   </link>
@@ -502,7 +502,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link6.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link6.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual>
@@ -512,7 +512,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/link6.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/link6.STL" />
       </geometry>
     </collision>
   </link>
@@ -556,7 +556,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/gripper_end.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/gripper_end.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual> -->
@@ -566,7 +566,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla7_green.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla7_green.STL" />
       </geometry>
       <material name="rs_seeed_green" />
     </visual>
@@ -576,7 +576,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc7.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc7.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -586,7 +586,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/motor_7.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/motor_7.STL" />
       </geometry>
       <material name="rs_motor_black" />
     </visual>
@@ -596,7 +596,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/gripper_end.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/gripper_end.STL" />
       </geometry>
     </collision>
   </link>
@@ -635,7 +635,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/gripper_left.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/gripper_left.STL" />
       </geometry>
       <material
         name="">
@@ -649,7 +649,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla_left.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla_left.STL" />
       </geometry>
       <material name="rs_pla_black" />
     </visual>
@@ -659,7 +659,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc_left.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc_left.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -669,7 +669,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/gripper_left.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/gripper_left.STL" />
       </geometry>
     </collision>
   </link>
@@ -713,7 +713,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/gripper_right.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/gripper_right.STL" />
       </geometry>
       <material
         name="">
@@ -727,7 +727,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/pla_right.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/pla_right.STL" />
       </geometry>
       <material name="rs_pla_black" />
     </visual>
@@ -737,7 +737,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/visual/cnc_right.STL" />
+          filename="package://rebotarm_description/meshes/RS/visual/cnc_right.STL" />
       </geometry>
       <material name="rs_anodized_silver" />
     </visual>
@@ -747,7 +747,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rebotarm_bringup/description/RS/meshes/shared/gripper_right.STL" />
+          filename="package://rebotarm_description/meshes/RS/shared/gripper_right.STL" />
       </geometry>
     </collision>
   </link>
